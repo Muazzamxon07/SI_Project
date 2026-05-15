@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <title>AQLLI TA'LIM - Education AI</title>
+    <style>
+        body { font-family: 'Segoe UI', Arial, sans-serif; line-height: 1.6; color: #333; max-width: 850px; margin: 0 auto; padding: 40px; }
+        h1 { color: #2c3e50; border-bottom: 3px solid #27ae60; padding-bottom: 10px; font-size: 28px; }
+        h2 { color: #27ae60; border-bottom: 1px solid #ecf0f1; margin-top: 40px; padding-bottom: 5px; font-size: 22px; }
+        h3 { color: #34495e; font-size: 18px; margin-top: 30px; }
+        p { margin-bottom: 15px; }
+        ul, ol { margin-bottom: 20px; padding-left: 20px; }
+        li { margin-bottom: 8px; }
+        strong { color: #2c3e50; }
+        code { background-color: #f4f6f8; border-radius: 4px; padding: 2px 6px; font-family: Consolas, monospace; color: #c0392b; font-size: 0.95em; }
+        pre { background-color: #f8f9fa; border: 1px solid #e1e4e8; border-radius: 6px; padding: 15px; overflow-x: auto; page-break-inside: avoid; }
+        pre code { background-color: transparent; color: #24292e; padding: 0; font-size: 0.9em; }
+        table { border-collapse: collapse; width: 100%; margin: 20px 0; }
+        th, td { border: 1px solid #ddd; padding: 12px; text-align: left; }
+        th { background-color: #f4f6f8; color: #2c3e50; font-weight: bold; }
+        @media print { body { padding: 0; margin: 0; width: 100%; max-width: 100%; font-size: 11pt; } @page { margin: 2cm; } pre, table { page-break-inside: avoid; } h1, h2, h3 { page-break-after: avoid; } }
+    </style>
+</head>
+<body>
+
+<h1>"AQLLI TA'LIM" (EDUCATION AI) — Loyiha Tahlili</h1>
+
+<h2>1. LOYIHA NIMA QILADI?</h2>
+<p><strong>Maqsad:</strong> Talabalarning o'qish natijalarini AI orqali bashorat qilish, ularni guruhlash va shaxsiy tavsiyalar berish.</p>
+<p><strong>Muammo:</strong></p>
+<ol>
+    <li>O'qituvchi 200+ talabaning har birini alohida kuzatib ulgura olmaydi.</li>
+    <li>Qaysi talaba "ketib qolish" (dropout) xavfida — noma'lum.</li>
+    <li>Har talabaga qaysi qo'shimcha kurs mos kelishini aniqlash qiyin.</li>
+</ol>
+<p><strong>Yechim (3 ta modul):</strong></p>
+<ol>
+    <li><strong>Random Forest</strong> — Talabaning davomati, bahosi, uy vazifasi kabi ma'lumotlariga qarab "O'tadi" yoki "Yiqiladi" ni bashorat qiladi.</li>
+    <li><strong>K-Means Klasterlash</strong> — Talabalarni o'qish uslubiga qarab "A'lochi", "O'rtacha" va "Xavfli" guruhlarga ajratadi.</li>
+    <li><strong>Content-Based Filtering</strong> — Talabaning kuchli fanlariga qarab, unga mos yangi kurslarni tavsiya qiladi.</li>
+</ol>
+
+<h2>2. DATA QAYERDAN KELADI?</h2>
+<p><strong>Javob:</strong> Sintetik data — matematik modellar (Normal va Puasson taqsimotlari) orqali generatsiya qilingan.</p>
+<p>Real tizimga qanday o'tkaziladi? <code>np.random...</code> o'rniga universitetning haqiqiy bazasidan <code>pd.read_csv()</code> bilan ma'lumot olinadi. Algoritmlar mutlaqo o'zgarmaydi.</p>
+
+<h2>3. ISHLATILGAN TEXNOLOGIYALAR</h2>
+<table>
+    <tr><th>Kutubxona</th><th>Loyihadagi vazifasi</th></tr>
+    <tr><td><strong>Pandas</strong></td><td>Talabalar ma'lumotlarini jadval (DataFrame) ko'rinishida saqlash</td></tr>
+    <tr><td><strong>NumPy</strong></td><td>Matematik hisob-kitoblar, sintetik data generatsiyasi</td></tr>
+    <tr><td><strong>RandomForest (Sklearn)</strong></td><td>Talaba natijasini bashorat qilish (Tasniflash)</td></tr>
+    <tr><td><strong>KMeans (Sklearn)</strong></td><td>Talabalarni guruhlarga ajratish</td></tr>
+    <tr><td><strong>StandardScaler</strong></td><td>Ma'lumotlarni masshtablash (normalizatsiya)</td></tr>
+    <tr><td><strong>CountVectorizer</strong></td><td>Fan nomlarini matematik vektorlarga aylantirish</td></tr>
+    <tr><td><strong>Cosine Similarity</strong></td><td>Kurslar o'xshashligini hisoblash (tavsiya uchun)</td></tr>
+    <tr><td><strong>Matplotlib / Seaborn</strong></td><td>Natijalarni grafik ko'rinishida chizish</td></tr>
+</table>
+
+<h2>4. TALABA NATIJASINI BASHORAT QILISH (Random Forest)</h2>
+<p><strong>Nima qiladi:</strong> Talabaning GPA, davomati, uy vazifasi foiziga qarab "O'tadi" yoki "Yiqiladi" ni bashorat qiladi.</p>
+<p><strong>Qadam-ba-qadam:</strong></p>
+<ol>
+    <li><strong>Ma'lumot:</strong> Har talaba uchun 5 ta xususiyat: GPA, Davomat (%), Uy vazifasi (%), Darsdan qolish, O'qish soati.</li>
+    <li><strong>Maqsad:</strong> <code>Natija</code> ustuni — 1 (O'tadi) yoki 0 (Yiqiladi).</li>
+    <li><strong>Random Forest:</strong> 100 ta qaror daraxti quriladi. Har biri mustaqil bashorat qiladi. Oxirida ko'pchilikning ovozi g'alaba qiladi (Voting).</li>
+    <li><strong>Natija:</strong> Accuracy, Precision, Recall metrikalari chiqadi.</li>
+</ol>
+<p><strong>Nima uchun Random Forest? (Logistic Regression emas)</strong><br>Logistic Regression faqat chiziqli bog'lanishlarni topadi. Real hayotda talabaning natijasi ko'p omillarga murakkab bog'liq. Random Forest nochiziqli munosabatlarni ham o'rganadi va ortiqcha moslashish (overfitting) xavfi kam.</p>
+
+<h2>5. TALABALARNI GURUHLASH (K-Means)</h2>
+<p><strong>Nima qiladi:</strong> 300 ta talabani GPA va davomatiga qarab 3 guruhga bo'ladi.</p>
+<ol>
+    <li><strong>A'lochi:</strong> GPA yuqori, davomat yaxshi</li>
+    <li><strong>O'rtacha:</strong> O'rta ko'rsatkichlar</li>
+    <li><strong>Xavfli:</strong> GPA past, davomat yomon — "ketib qolish" xavfida</li>
+</ol>
+<p><strong>Nima uchun K-Means? (DBSCAN emas)</strong><br>Universitetda har talaba aniq biron guruhga kiritilishi shart. DBSCAN ba'zilarni "shovqin" deb tashlab yuboradi — ta'limda bunga ruxsat berib bo'lmaydi.</p>
+
+<h2>6. KURS TAVSIYA TIZIMI (Content-Based)</h2>
+<p><strong>Nima qiladi:</strong> Talaba tugatgan kursga o'xshash yangi kurslarni tavsiya qiladi.</p>
+<ol>
+    <li><strong>CountVectorizer:</strong> Kurs xususiyatlarini raqamli vektorga aylantiradi.</li>
+    <li><strong>Cosine Similarity:</strong> Kurslar orasidagi o'xshashlikni hisoblaydi.</li>
+    <li><strong>Tavsiya:</strong> "Python Asoslari" → "Data Science Python" va "Django Web".</li>
+</ol>
+<p><strong>Nima uchun Content-Based? (Collaborative emas)</strong><br>Yangi talabaning kurs tarixi yo'q (Cold Start). Content-Based faqat kurs mazmuniga qaraydi.</p>
+
+<h2>7. TEZKOR SAVOL-JAVOBLAR (Himoya uchun)</h2>
+
+<p><strong>S: Data qayerdan?</strong><br>
+J: Sintetik — Normal va Puasson taqsimotlari orqali. Real tizimda universitetning haqiqiy bazasiga ulanadi.</p>
+
+<p><strong>S: Nega 3 guruh?</strong><br>
+J: 3 ta aniq harakat bor: A'lochiga — Stipendiya, O'rtachaga — Qo'shimcha dars, Xavfliga — Ogohlantirish.</p>
+
+<p><strong>S: Accuracy 95% — bu haqiqiymi?</strong><br>
+J: Sintetik datada ha. Real datada kamroq bo'lishi mumkin, chunki ko'proq omillar (oila, sog'liq) ta'sir qiladi.</p>
+
+<p><strong>S: Random Forest da 100 ta daraxt. Nega aynan 100?</strong><br>
+J: 50 ta kam — aniqlik tushadi. 500 ta ortiq — sekinlashadi, aniqlik deyarli o'zgarmaydi. 100 — optimal muvozanat.</p>
+
+<p><strong>S: Nima uchun Cosine Similarity?</strong><br>
+J: Matnli xususiyatlar uchun burchakka qaraydigan Cosine to'g'riroq ishlaydi. Euclidean esa matn uzunligiga bog'liq — noto'g'ri natija berishi mumkin.</p>
+
+</body>
+</html>
